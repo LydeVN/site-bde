@@ -44,3 +44,9 @@ export function formatPrix(cents: number | null | undefined) {
   const euros = cents % 100 ? (cents / 100).toFixed(2).replace('.', ',') : String(cents / 100)
   return { montant: `${euros} €`, mention: (mobile: boolean) => (mobile ? 'PAR PERS.' : 'PAR PERSONNE') }
 }
+
+/** Prix court d'une boisson : « 3 € », « 2,50 € » ou « Gratuit ». */
+export function formatPrixCourt(cents: number | null | undefined) {
+  if (!cents) return 'Gratuit'
+  return `${cents % 100 ? (cents / 100).toFixed(2).replace('.', ',') : cents / 100} €`
+}

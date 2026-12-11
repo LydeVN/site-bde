@@ -22,8 +22,8 @@ const faqsSoiree: Faq[] = [
 ]
 
 export const events: BdeEvent[] = [
-  { id: 1, slug: 'afterwork-mi-semaine', title: 'Afterwork de mi-semaine', startsAt: inDays(1, 19), location: 'Le Comptoir, Annonay', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-afterwork.webp', priceCents: 500, status: 'ouverte' },
-  { id: 2, slug: 'soiree-de-printemps', title: 'Soirée de printemps', startsAt: inDays(3, 22), location: 'Le Caps, Davézieux', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-printemps.webp', priceCents: 800, status: 'dernieres', placesLeft: 12, featured: true, ticketUrl: 'https://www.helloasso.com/',
+  { id: 1, slug: 'afterwork-mi-semaine', drinks: [{ label: 'Bière pression (25 cl)', priceCents: 300 }, { label: 'Verre de vin', priceCents: 350 }, { label: 'Soft', priceCents: 200 }], title: 'Afterwork de mi-semaine', startsAt: inDays(1, 19), location: 'Le Comptoir, Annonay', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-afterwork.webp', priceCents: 500, status: 'ouverte' },
+  { id: 2, slug: 'soiree-de-printemps', drinks: [{ label: 'Bière pression (25 cl)', priceCents: 300 }, { label: 'Cocktail du soir', priceCents: 600 }, { label: 'Soft', priceCents: 150 }, { label: 'Eau', priceCents: null }], title: 'Soirée de printemps', startsAt: inDays(3, 22), location: 'Le Caps, Davézieux', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-printemps.webp', priceCents: 800, status: 'dernieres', placesLeft: 12, featured: true, ticketUrl: 'https://www.helloasso.com/',
     endsAt: inDays(4, 3), address: 'Le Caps, 425 chemin du Mas, Davézieux',
     description: 'La soirée qui lance le printemps : DJ du BDE et dress code en couleurs.',
     infos: [
@@ -39,9 +39,9 @@ export const events: BdeEvent[] = [
   { id: 6, slug: 'croisiere-du-sup', title: 'Croisière du SUP', startsAt: inDays(40, 9), endsAt: inDays(43, 18), location: 'Port de Marseille', source: 'bde', category: 'sortie', priceCents: 44900, status: 'dernieres', placesLeft: 38,
     highlight: true, highlightKicker: 'Grand événement · 12 → 15 avril', highlightSubtitle: 'Marseille → Savone → Barcelone · 449 € par personne',
     description: 'Quatre jours en mer avec le BDE : Marseille, Savone, Barcelone.', ticketUrl: 'https://www.helloasso.com/' },
-  { id: 7, slug: 'afterwork-fin-annee', title: 'Afterwork de fin d’année', startsAt: inDays(48, 18), location: 'Le Comptoir, Annonay', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-afterwork-fin.webp', priceCents: 500, status: 'bientot' },
-  { id: 8, slug: 'soiree-karaoke', title: 'Soirée karaoké', startsAt: inDays(49, 20), location: 'La Cave, Annonay', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-karaoke.webp', priceCents: 400, status: 'complet' },
-  { id: 9, slug: 'soiree-rentree', title: 'Soirée de rentrée', startsAt: inDays(-60, 22), location: 'Le Caps, Davézieux', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-printemps.webp', priceCents: 800, status: 'passe' },
+  { id: 7, slug: 'afterwork-fin-annee', drinks: [{ label: 'Bière pression (25 cl)', priceCents: 300 }, { label: 'Vin chaud', priceCents: 250 }, { label: 'Soft', priceCents: 200 }], title: 'Afterwork de fin d’année', startsAt: inDays(48, 18), location: 'Le Comptoir, Annonay', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-afterwork-fin.webp', priceCents: 500, status: 'bientot' },
+  { id: 8, slug: 'soiree-karaoke', drinks: [{ label: 'Bière (25 cl)', priceCents: 350 }, { label: 'Cocktail sans alcool', priceCents: 400 }, { label: 'Soft', priceCents: 200 }, { label: 'Eau', priceCents: null }], title: 'Soirée karaoké', startsAt: inDays(49, 20), location: 'La Cave, Annonay', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-karaoke.webp', priceCents: 400, status: 'complet' },
+  { id: 9, slug: 'soiree-rentree', drinks: [{ label: 'Bière pression (25 cl)', priceCents: 300 }, { label: 'Pichet de cocktail (1 L)', priceCents: 1200 }, { label: 'Soft', priceCents: 150 }, { label: 'Eau', priceCents: null }], title: 'Soirée de rentrée', startsAt: inDays(-60, 22), location: 'Le Caps, Davézieux', source: 'bde', category: 'soiree', posterUrl: DEMO + 'affiche-printemps.webp', priceCents: 800, status: 'passe' },
   { id: 5, slug: 'reunion-information', title: 'Réunion d’information', startsAt: inDays(8, 12, 30), location: 'Amphi A', source: 'etablissement', category: 'etablissement', priceCents: 0, status: 'ouverte' },
 ]
 

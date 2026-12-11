@@ -119,6 +119,12 @@
 .fiche__prix { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .fiche__bas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espace-32); align-items: start; padding-top: var(--espace-80); padding-bottom: var(--espace-80); }
 .fiche__espace { height: var(--espace-80); }
+.fiche__carte { display: flex; flex-direction: column; gap: var(--espace-16); padding: var(--espace-24); background: var(--couleur-encre); color: var(--couleur-papier); border-radius: var(--rayon-20); }
+.fiche__carte ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espace-12); }
+.fiche__carte li { display: flex; align-items: baseline; gap: var(--espace-8); }
+.fiche__carte-pointilles { flex: 1; min-width: var(--espace-16); border-bottom: 1.5px dotted var(--couleur-gris-500); transform: translateY(-4px); }
+.fiche__carte-prix { font-family: var(--police-meta); color: var(--couleur-jaune); white-space: nowrap; }
+.fiche__carte .meta { color: var(--couleur-gris-300); }
 .fiche__savoir { display: flex; flex-direction: column; gap: var(--espace-16); }
 .fiche__savoir > div { display: flex; flex-direction: column; gap: var(--espace-4); }
 .encart-prevention { display: flex; flex-direction: column; gap: var(--espace-12); padding: var(--espace-32); background: #fff6d1; border: 1.5px solid var(--couleur-encre); border-radius: var(--rayon-20); text-decoration: none; }

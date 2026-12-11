@@ -40,6 +40,8 @@ export interface BdeEvent {
   prevention?: string
   faqs?: Faq[]
   priceCents: number | null // null ou 0 = gratuit
+  /** Carte des boissons (soirées) : prix en centimes, null ou 0 = gratuit. */
+  drinks?: { label: string; priceCents: number | null }[]
   status: EventStatus
   placesLeft?: number
   /** Lien externe de billetterie (HelloAsso) — pas de paiement intégré en V1. */

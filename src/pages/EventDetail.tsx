@@ -5,7 +5,7 @@ import FaqList from '../components/Faq'
 import { iconeAttention, iconeCalendrier, iconeLieu, iconeRetour } from '../components/icons'
 import { Bouton, Statut } from '../components/ui'
 import { downloadIcs, itineraireUrl } from '../lib/calendar'
-import { formatPrix } from '../lib/format'
+import { formatPrix, formatPrixCourt } from '../lib/format'
 import NotFound from './NotFound'
 
 const dateLongue = (iso: string) => {
@@ -72,8 +72,19 @@ export default function EventDetail() {
         </div>
       </div>
 
-      {(e.infos?.length || e.prevention || e.faqs?.length) ? (
+      {(e.drinks?.length || e.infos?.length || e.prevention || e.faqs?.length) ? (
         <div className="conteneur fiche__bas">
+          {e.drinks?.length ? (
+            <section className="fiche__carte" aria-labelledby="carte-titre">
+              <h2 id="carte-titre" className="h3">La carte</h2>
+              <ul>
+                {e.drinks.map((b, i) => (
+                  <li key={i}><span>{b.label}</span><span className="fiche__carte-pointilles" aria-hidden /><span className="fiche__carte-prix">{formatPrixCourt(b.priceCents)}</span></li>
+                ))}
+              </ul>
+              <p className="meta gris-500">Avec modération.</p>
+            </section>
+          ) : null}
           {e.infos?.length ? (
             <section className="fiche__savoir">
               <h2 className="h3">À savoir</h2>

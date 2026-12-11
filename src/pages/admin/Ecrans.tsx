@@ -77,6 +77,9 @@ const champsEvenement: Field[] = [
   { name: 'location', label: 'Lieu', type: 'text', required: true },
   { name: 'address', label: 'Adresse (pour l’itinéraire)', type: 'text' },
   { name: 'priceCents', label: 'Prix en euros (vide = gratuit)', type: 'euros' },
+  { name: 'drinks', label: 'Boisson', type: 'list', addLabel: '+ Ajouter une boisson', help: 'Carte des boissons affichée sur la fiche (surtout pour les soirées). Prix vide = gratuit.', fields: [
+    { name: 'label', label: 'Boisson', type: 'text', help: 'Ex. Bière pression (25 cl)' }, { name: 'priceCents', label: 'Prix en euros', type: 'euros' },
+  ] },
   { name: 'status', label: 'Statut de la billetterie', type: 'select', required: true, options: statuts },
   { name: 'placesLeft', label: 'Places restantes (facultatif)', type: 'number' },
   { name: 'ticketUrl', label: 'Lien HelloAsso', type: 'url', help: 'Le paiement se fait sur HelloAsso.' },
