@@ -1,0 +1,60 @@
+/* En-tête desktop / mobile */
+.entete { position: sticky; top: 0; z-index: 20; background: var(--couleur-papier); border-bottom: 1px solid var(--couleur-trait); }
+.entete__inner { max-width: var(--largeur-max); margin-inline: auto; height: 72px; padding-inline: var(--gouttiere); display: flex; align-items: center; justify-content: space-between; gap: var(--espace-24); }
+.entete__logo img { width: 96.84px; height: 32.51px; }
+.entete__nav, .entete__actions { display: flex; align-items: center; font: 500 16px/22px var(--police-texte); }
+.entete__nav { gap: var(--espace-40); }
+.entete__actions { gap: var(--espace-20); }
+.entete a { text-decoration: none; }
+.entete__nav a.active, .entete__actions a.active { font-weight: 600; text-decoration: underline; text-underline-position: from-font; }
+.entete__burger { display: none; background: none; border: 0; padding: 8px; margin-right: -8px; cursor: pointer; }
+@media (max-width: 1023px) {
+  .entete__inner { height: auto; padding: var(--espace-12) var(--espace-16); }
+  .entete__nav, .entete__actions { display: none; }
+  .entete__burger { display: block; }
+}
+
+/* Menu mobile plein écran */
+.menu { position: fixed; inset: 0; z-index: 50; background: var(--couleur-encre); color: var(--couleur-papier); overflow-y: auto; }
+.menu__entete { display: flex; align-items: center; justify-content: space-between; padding: var(--espace-12) var(--espace-8) var(--espace-12) var(--espace-16); }
+.menu__fermer { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.menu__nav { display: flex; flex-direction: column; gap: var(--espace-8); padding: var(--espace-40) var(--espace-24) 0; }
+.menu__nav a { display: flex; align-items: center; justify-content: space-between; padding-block: var(--espace-12); font: 900 40px/42px var(--police-titre); text-decoration: none; color: var(--couleur-papier); }
+.menu__nav a.active { color: var(--couleur-jaune); }
+.menu__secondaire { display: flex; flex-direction: column; gap: var(--espace-16); padding: var(--espace-40) var(--espace-24) 0; }
+.menu__secondaire hr { width: 100%; height: 1px; margin: 0; border: 0; background: var(--couleur-gris-700); }
+.menu__secondaire a { display: flex; align-items: center; gap: var(--espace-12); font: 500 18px/26px var(--police-texte); text-decoration: none; }
+.menu__saison { padding: var(--espace-48) var(--espace-24) var(--espace-40); }
+
+/* Pied de page */
+.pied { background: var(--couleur-encre); color: var(--couleur-papier); }
+.pied__inner { max-width: var(--largeur-max); margin-inline: auto; padding: var(--espace-64) var(--gouttiere) var(--espace-48); display: flex; flex-direction: column; gap: var(--espace-40); }
+.pied__haut { display: flex; justify-content: space-between; gap: var(--espace-40); flex-wrap: wrap; }
+.pied__marque { display: flex; flex-direction: column; gap: var(--espace-16); }
+.pied__colonnes { display: flex; gap: var(--espace-80); flex-wrap: wrap; }
+.pied__col { display: flex; flex-direction: column; gap: var(--espace-12); white-space: nowrap; }
+.pied__col a { text-decoration: none; }
+.pied__col a:hover { text-decoration: underline; }
+.pied__titre { color: var(--couleur-jaune); }
+.pied__groupe { display: contents; }
+@media (max-width: 767px) {
+  .pied__inner { padding: var(--espace-32) var(--espace-16) var(--espace-40); gap: var(--espace-20); }
+  .pied__haut { flex-direction: column; gap: var(--espace-20); }
+  .pied__marque p { display: none; }
+  .pied__colonnes { gap: var(--espace-32); flex-wrap: nowrap; }
+  .pied__titre { display: none; }
+  .pied__groupe { display: flex; flex-direction: column; gap: var(--espace-8); }
+  .pied__col { gap: var(--espace-8); }
+  .pied__colonnes > .pied__col a { font-weight: 500; line-height: 22px; }
+  .pied__groupe a { color: var(--couleur-gris-300); }
+}
+
+/* Compte à rebours */
+.compteur { display: flex; gap: var(--espace-12); }
+.compteur__case { width: 128px; height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--espace-4); background: var(--couleur-gris-700); border-radius: var(--rayon-16); color: var(--couleur-papier); }
+.compteur__valeur { font: 900 48px/48px var(--police-titre); color: var(--couleur-jaune); }
+@media (max-width: 767px) {
+  .compteur { gap: var(--espace-8); width: 100%; }
+  .compteur__case { flex: 1; width: auto; height: auto; padding: var(--espace-12) var(--espace-8); border-radius: var(--rayon-8); }
+  .compteur__valeur { font-size: 24px; line-height: 26px; }
+}

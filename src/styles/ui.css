@@ -1,0 +1,95 @@
+/* Bouton (composant « Bouton ») */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--espace-8);
+  border-radius: var(--rayon-pilule); border: 2px solid transparent;
+  font: 600 16px/20px var(--police-texte); text-decoration: none; white-space: nowrap; cursor: pointer;
+  height: 56px; padding-inline: var(--espace-32);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.bouton:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--couleur-encre); }
+.bouton:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.bouton--m { height: 48px; padding-inline: var(--espace-24); }
+.bouton--encre { background: var(--couleur-encre); color: var(--couleur-jaune); }
+.bouton--encre:hover { box-shadow: 0 4px 0 var(--couleur-gris-700); }
+.bouton--principal { background: var(--couleur-jaune); color: var(--couleur-encre); border-color: var(--couleur-encre); }
+.bouton--jaune { background: var(--couleur-jaune); color: var(--couleur-encre); }
+.bouton--jaune:hover { box-shadow: 0 4px 0 var(--couleur-gris-700); }
+.bouton--contour { background: transparent; color: var(--couleur-encre); border-color: var(--couleur-encre); }
+.bouton--plein { width: 100%; }
+
+/* Statut (pastille) */
+.statut {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  padding: var(--espace-4) var(--espace-12); border-radius: var(--rayon-pilule);
+  font: 400 12px/16px var(--police-meta); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.statut--ouverte { background: var(--couleur-jaune); color: var(--couleur-encre); }
+.statut--dernieres { background: var(--couleur-encre); color: var(--couleur-jaune); }
+.statut--bientot { border: 1.5px dashed var(--couleur-encre); padding: calc(var(--espace-4) - 1.5px) calc(var(--espace-12) - 1.5px); }
+.statut--complet, .statut--passe { background: var(--couleur-trait); color: var(--couleur-gris-700); }
+
+/* Lien fléché « Tout l’agenda → » */
+.lien-fleche { display: inline-flex; align-items: center; gap: var(--espace-8); font: 500 16px/22px var(--police-texte); text-decoration: underline; text-underline-position: from-font; }
+.lien-fleche img { width: 20px; height: 20px; }
+
+.titre-section { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--espace-16); }
+
+/* Carte blanche */
+.carte { background: var(--couleur-blanc); border: 1px solid var(--couleur-trait); border-radius: var(--rayon-20); padding: var(--espace-32); }
+
+/* Carte billet (composant « Carte billet ») */
+.billet {
+  --h: 194px; --talon: 140px; --affiche: 156px; --rayon: 16px;
+  position: relative; display: grid; grid-template-columns: var(--affiche) 1fr var(--talon);
+  height: var(--h); text-decoration: none; color: var(--couleur-encre);
+  transition: transform .15s ease;
+}
+.billet:hover { transform: translateY(-2px); }
+.billet__fond, .billet__fond-talon { position: absolute; top: 0; height: 100%; }
+.billet__fond { left: 0; width: calc(100% - var(--talon)); }
+.billet__fond-talon { right: 0; width: var(--talon); }
+.billet__affiche { position: relative; overflow: hidden; border-radius: var(--rayon) 0 0 var(--rayon); }
+.billet__affiche img { width: 100%; height: 100%; object-fit: cover; }
+.billet__infos { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 22px var(--espace-24); min-width: 0; }
+.billet__texte { display: flex; flex-direction: column; gap: var(--espace-8); }
+.billet__perforation { position: absolute; right: var(--talon); top: 22px; height: calc(var(--h) - 44px); width: 1.5px; transform: translateX(50%); }
+.billet__talon { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding-inline: 8px; text-align: center; white-space: nowrap; }
+.billet__prix { font: 900 40px/42px var(--police-titre); }
+.billet__titre { font: 900 24px/26px var(--police-titre); }
+.billet__lieu { color: var(--couleur-gris-500); }
+.billet--passe .billet__affiche img { filter: grayscale(1); }
+@media (max-width: 767px) {
+  .billet { --h: 140px; --talon: 78px; --affiche: 84px; --rayon: 12px; }
+  .billet__affiche { background: var(--couleur-jaune); padding: 0; }
+  .billet__affiche img { object-fit: contain; }
+  .billet__infos { padding: 12px 8px 12px 12px; }
+  .billet__texte { gap: var(--espace-4); }
+  .billet__perforation { top: 19px; height: 102px; }
+  .billet__prix { font-size: 20px; line-height: 22px; }
+  .billet__titre { font-size: 16px; line-height: 18px; }
+  .billet__lieu { font-size: 14px; line-height: 20px; }
+}
+
+/* États */
+.etat-vide, .etat-erreur { padding: var(--espace-32) 0; color: var(--couleur-gris-500); }
+.etat-erreur { color: #b3261e; }
+.billet__affiche { background: var(--couleur-jaune); }
+
+/* Filtres (pastilles) */
+.filtres { display: flex; flex-wrap: wrap; gap: var(--espace-8); }
+.filtre { padding: var(--espace-12) var(--espace-20); border: 1.5px solid var(--couleur-encre); border-radius: var(--rayon-pilule); background: var(--couleur-papier); font: 500 16px/22px var(--police-texte); cursor: pointer; white-space: nowrap; }
+.filtre[aria-pressed='true'] { background: var(--couleur-encre); color: var(--couleur-jaune); }
+
+/* Lien souligné (bouton ou lien) */
+.lien { background: none; border: 0; padding: 0; font: 500 16px/22px var(--police-texte); text-decoration: underline; text-underline-position: from-font; cursor: pointer; white-space: nowrap; color: inherit; }
+
+/* Question fréquente */
+.faq { border-bottom: 1px solid var(--couleur-trait); }
+.faq__ligne { width: 100%; display: flex; align-items: center; gap: var(--espace-16); padding: var(--espace-16) 0; background: none; border: 0; text-align: left; font: 500 16px/22px var(--police-texte); cursor: pointer; }
+.faq__ligne span { flex: 1; }
+.faq__reponse { padding-bottom: var(--espace-16); color: var(--couleur-gris-700); animation: faq-ouvre .22s ease; }
+@keyframes faq-ouvre { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Billet complet : tampon */
+.billet__tampon { text-transform: uppercase; position: absolute; left: 17px; top: 84px; transform: rotate(8deg); background: var(--couleur-jaune); border: 2px solid var(--couleur-encre); border-radius: 6px; padding: var(--espace-8) 12px; font: 900 16px/18px var(--police-titre); }
+.statut--complet { background: var(--couleur-gris-300); color: var(--couleur-encre); }

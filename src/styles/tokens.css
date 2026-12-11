@@ -1,0 +1,27 @@
+/* Jetons de la maquette Figma (page « Direction artistique »). */
+:root {
+  --couleur-encre: #14141a;
+  --couleur-papier: #f7f4ee;
+  --couleur-erreur: #c62828;
+  --couleur-jaune: #ffd23f;
+  --couleur-blanc: #ffffff;
+  --couleur-trait: #e2ddd3;
+  --couleur-gris-300: #b4b1aa;
+  --couleur-gris-500: #6e6e78;
+  --couleur-gris-700: #3d3d47;
+
+  --police-titre: 'Archivo', system-ui, sans-serif;
+  --police-texte: 'Instrument Sans', system-ui, sans-serif;
+  --police-meta: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --espace-4: 4px; --espace-8: 8px; --espace-12: 12px; --espace-16: 16px; --espace-20: 20px;
+  --espace-24: 24px; --espace-32: 32px; --espace-40: 40px; --espace-48: 48px; --espace-64: 64px;
+  --espace-80: 80px; --espace-120: 120px;
+
+  --rayon-8: 8px; --rayon-12: 12px; --rayon-16: 16px; --rayon-20: 20px; --rayon-24: 24px; --rayon-pilule: 999px;
+
+  /* Marge latérale : 16 px sur mobile → 120 px à 1440 px. */
+  --gouttiere: clamp(24px, 8.333vw, 120px);
+  --largeur-max: 1440px;
+}
+@media (max-width: 767px) { :root { --gouttiere: 16px; } }
